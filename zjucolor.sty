@@ -1,0 +1,51 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{zjucolor}[2026/04/01]
+
+\RequirePackage{xcolor}
+
+% 接收参数
+\DeclareOption{blue}{\def\zju@maincolor{blue}}
+\DeclareOption{red}{\def\zju@maincolor{red}}
+\ExecuteOptions{blue}
+\ProcessOptions\relax
+
+% 定义颜色
+\definecolor{zjublue}{RGB/cmyk}{0,63,136/1,.75,0,.25} % truth-seeking blue for ZJU
+\definecolor{zjured}{RGB/cmyk}{176,31,36/.35,1,1,0}   % Innovation Red for ZJU
+
+\ifx\zju@maincolor\undefined
+  \colorlet{maincolor}{zjublue}
+  \def\maincolor{blue}
+\else
+  \ifnum\pdfstrcmp{\zju@maincolor}{blue}=0
+    \colorlet{maincolor}{zjublue}
+    \def\maincolor{blue}
+  \else
+    \colorlet{maincolor}{zjured}
+    \def\maincolor{red}
+  \fi
+\fi
+
+% Main color
+%\definecolor{maincolor}{RGB/cmyk}{0,63,136/1,.75,0,.25} % truth-seeking blue for ZJU
+
+% "Warm grey"
+\definecolor{optgrey}{RGB/cmyk}{235,235,230/0,0,0,.1}
+\colorlet{optgray}{optgrey}
+
+%yellow, 200,155,20/.20,.36,.98,.08;%
+%lilla,  120,0,80/.48,1,.27,.31
+\definecolor{optlightgreen}{RGB/cmyk}{205,250,225/.23,0,.20,0}
+\definecolor{optgreen}{RGB/cmyk}{20,185,120/.73,0,.67,0}
+\definecolor{optdarkgreen}{RGB/cmyk}{0,70,40/.93,.43,.92,.52}
+\definecolor{optyellow}{RGB/cmyk}{255,194,0/0,.18,.92,0}
+\definecolor{optblue}{RGB/cmyk}{51,102,173/.78,.48,0,.22}
+\definecolor{optpurple}{RGB/cmyk}{153,153,255/.38,.38,0,0}
+
+% Deprecated colors for backward compatibility
+\definecolorset{HTML}{opt}{}{
+  cyan,      22A7E5;%
+  magenta,   EC008C;%
+  lightgrey, D8D0C7}
+\colorlet{optlightgray}{optlightgrey}
+

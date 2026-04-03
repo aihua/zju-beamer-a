@@ -1,0 +1,55 @@
+\documentclass{beamer}
+\usepackage{fontspec}
+\usetheme[blue]{zju}
+%\usetheme[red]{zju}
+\usepackage{xeCJK}
+
+%\usepackage{amsfonts,amsmath,oldgerm}
+\usepackage{amsfonts,amsmath}
+\usepackage{lmodern}
+\usepackage{listings}
+
+\lstset{
+    basicstyle=\ttfamily\small,  % 等宽字体
+    xleftmargin=0pt,             % 无缩进
+    breaklines=true
+}
+
+% 强制 listings 识别 \begin 为 LaTeX 关键字
+\lstdefinelanguage{LaTeX}{
+    language=TeX,
+    morekeywords={% 手动添加需要高亮的命令
+        begin, document, frame, section, subsection, framesubtitle,
+        table, figure, caption, label, usepackage,
+        documentclass, usetheme, title, subtitle, author, date, today
+    }
+}
+
+%%如果没有它，会有一些 tex 特殊字符无法正常使用，比如连字符。
+\defaultfontfeatures{Mapping=tex-text}
+%%中文断行
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.1pt
+
+\newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
+
+\usefonttheme[onlymath]{serif}
+
+\titlebackground*{assets/theme/\maincolor/bg}
+
+\newcommand{\hrefcol}[2]{\textcolor{cyan}{\href{#1}{#2}}}
+
+
+\input font
+\input content/title
+
+\begin{document}
+\maketitle
+
+\input content/preface
+\input content/section-01
+\input content/section-02
+\input content/section-03
+
+\backmatter
+\end{document}
